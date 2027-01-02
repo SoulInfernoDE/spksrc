@@ -1,5 +1,5 @@
 PKG_NAME = adguardhome
-PKG_VERS = 1.0.2
+PKG_VERS = 1.0.3
 PKG_EXT = tar.gz
 PKG_DIST_NAME = v$(PKG_VERS).$(PKG_EXT)
 PKG_DIST_SITE = https://github.com/AdguardTeam/$(PKG_NAME)/archive/refs/tags
@@ -20,8 +20,6 @@ PRE_COMPILE_TARGET = adguardhome_pre_compile
 include ../../mk/spksrc.cross-go.mk
 
 ENV += PATH=$(realpath $(WORK_DIR)/../../../native/nodejs-24/work-native/node/bin):$(realpath $(WORK_DIR)/../../../$(NATIVE_GO)/work-native/go/bin):$$PATH
-# avoid webpack error ERR_OSSL_EVP_UNSUPPORTED with nodejs 18
-ENV += NODE_OPTIONS=--openssl-legacy-provider
 
 .PHONY: adguardhome_pre_compile
 adguardhome_pre_compile:
